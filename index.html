@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcadores Personalizados - RA</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ui">
+    <div>
+      <p>Contador: <span id="counter">0</span></p>
+    </div>
+    <div id="controls">
+      <button id="btnMarker1">Marcador 1</button>
+      <button id="btnMarker2">Marcador 2</button>
+      <button id="downloadDog">Descargar Marcador Perro</button>
+      <button id="downloadCat">Descargar Marcador Gato</button>
+    </div>
+  </div>
+
+  <a-scene 
+    embedded 
+    arjs="sourceType: webcam; debugUIEnabled: true; detectionMode: mono_and_matrix; matrixCodeType: 3x3;" 
+    renderer="antialias: true; alpha: true;"
+    vr-mode-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="dogModel" src="img/Dog.glb"></a-asset-item>
+      <a-asset-item id="catModel" src="img/Dingus the cat.glb"></a-asset-item>
+    </a-assets>
+
+    <a-marker type="pattern" url="assets/makers/pattern-perro.patt" id="markerDog" emitevents="true">
+      <a-entity id="dogEntity"
+                gltf-model="#dogModel"
+                scale="0.5 0.5 0.5"
+                position="0 0 0"
+                rotation="0 180 0">
+      </a-entity>
+    </a-marker>
+
+    <a-marker type="pattern" url="assets/makers/pattern-gato.patt" id="markerCat" emitevents="true">
+      <a-entity id="catEntity"
+                gltf-model="#catModel"
+                scale="0.5 0.5 0.5"
+                position="0 0 0"
+                rotation="0 180 0">
+      </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="script.js"></script>
+</body>
+</html>
